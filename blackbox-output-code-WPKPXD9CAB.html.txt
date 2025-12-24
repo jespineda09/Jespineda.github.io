@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Confession</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #555;
+        }
+        textarea {
+            width: 80%;
+            height: 200px;
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #display {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Confession</h1>
+    <p>Share your confession anonymously below. Click submit to display it.</p>
+    <textarea id="confession" placeholder="Type your confession here..."></textarea><br>
+    <button onclick="submitConfession()">Submit Confession</button>
+    <div id="display"></div>
+
+    <script>
+        function submitConfession() {
+            const confession = document.getElementById('confession').value;
+            if (confession.trim() === '') {
+                alert('Please enter a confession.');
+                return;
+            }
+            document.getElementById('display').innerHTML = '<h2>Your Confession:</h2><p>' + confession + '</p>';
+            document.getElementById('confession').value = ''; // Clear the textarea
+        }
+    </script>
+</body>
+</html>
